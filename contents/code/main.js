@@ -1,4 +1,8 @@
-const HEDEF_KIMLIK = "com.twitter.viewer.twitter_tiktok_viewer";
+// Buraya istediğin kadar hedef kimliği virgülle ayırarak ekleyebilirsin
+const HEDEF_KIMLIKLER = [
+    "com.twitter.viewer.twitter_tiktok_viewer",
+    "AirPlayServer"
+];
 
 function pencereyiOrtayaKilitle(pencere) {
     if (!pencere) return;
@@ -7,7 +11,9 @@ function pencereyiOrtayaKilitle(pencere) {
     if (!pencere.normalWindow) return;
 
     const resourceClassStr = pencere.resourceClass ? pencere.resourceClass.toString() : "";
-    const kimlikEslesti = resourceClassStr.indexOf(HEDEF_KIMLIK) !== -1;
+
+    // YENİ MANTIK: HEDEF_KIMLIKLER dizisindeki herhangi bir (some) kimlik eşleşirse true döner
+    const kimlikEslesti = HEDEF_KIMLIKLER.some(kimlik => resourceClassStr.indexOf(kimlik) !== -1);
 
     if (kimlikEslesti) {
         console.log("[AutoCenter] Hedef pencere eşleşti! Sabitleme işlemi başlatılıyor...");
@@ -18,7 +24,7 @@ function pencereyiOrtayaKilitle(pencere) {
         console.log("[AutoCenter] Orijinal Boyutlar kaydedildi: Genişlik=" + ilkWidth + ", Yükseklik=" + ilkHeight);
 
         // Pencereyi tam merkeze çakan çekirdek fonksiyon
-        const zorlaOrtala = function() {
+        const zorlaOrtala = function () {
             const ekran = workspace.clientArea(KWin.MaximizeArea, pencere);
             const hedefX = ekran.x + (ekran.width - ilkWidth) / 2;
             const hedefY = ekran.y + (ekran.height - ilkHeight) / 2;
@@ -66,7 +72,3 @@ console.log("[AutoCenter] Mevcut pencere sayısı: " + mevcutPencereler.length);
 for (let i = 0; i < mevcutPencereler.length; i++) {
     pencereyiOrtayaKilitle(mevcutPencereler[i]);
 }
-
-
-
-
