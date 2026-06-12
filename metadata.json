@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "serhat@serhat.org",
+                "Name": "Serhat"
+            }
+        ],
+        "Description": "Belirli Resource Class'a sahip pencereleri ekranın ortasına sabitler.",
+        "Icon": "preferences-system-windows-script-test",
+        "Id": "autocenter",
+        "License": "LGPL-2.1-or-later",
+        "Name": "Auto Center"
+    },
+    "X-Plasma-API": "javascript"
+}
