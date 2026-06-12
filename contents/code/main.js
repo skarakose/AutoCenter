@@ -18,33 +18,26 @@ function pencereyiOrtayaKilitle(pencere) {
     if (kimlikEslesti) {
         console.log("[AutoCenter] Hedef pencere eşleşti! Sabitleme işlemi başlatılıyor...");
 
-        // İlk boyutları kaydet
-        const ilkWidth = pencere.frameGeometry.width;
-        const ilkHeight = pencere.frameGeometry.height;
-        console.log("[AutoCenter] Orijinal Boyutlar kaydedildi: Genişlik=" + ilkWidth + ", Yükseklik=" + ilkHeight);
-
         // Pencereyi tam merkeze çakan çekirdek fonksiyon
         const zorlaOrtala = function () {
             const ekran = workspace.clientArea(KWin.MaximizeArea, pencere);
-            const hedefX = ekran.x + (ekran.width - ilkWidth) / 2;
-            const hedefY = ekran.y + (ekran.height - ilkHeight) / 2;
-
             const geo = pencere.frameGeometry;
+            if (!geo || geo.width <= 0 || geo.height <= 0) return;
+
+            const hedefX = ekran.x + (ekran.width - geo.width) / 2;
+            const hedefY = ekran.y + (ekran.height - geo.height) / 2;
+
             const xFarki = Math.abs(geo.x - hedefX);
             const yFarki = Math.abs(geo.y - hedefY);
-            const wFarki = Math.abs(geo.width - ilkWidth);
-            const hFarki = Math.abs(geo.height - ilkHeight);
-
-            console.log("[AutoCenter] Konum kontrol ediliyor. Mevcut: (" + geo.x + "," + geo.y + " " + geo.width + "x" + geo.height + ") Hedef: (" + hedefX + "," + hedefY + " " + ilkWidth + "x" + ilkHeight + ")");
 
             // Sonsuz döngüyü engellemek ve hassas konumlandırma için 1 piksel tolerans payı bırak
-            if (xFarki > 1.0 || yFarki > 1.0 || wFarki > 1.0 || hFarki > 1.0) {
+            if (xFarki > 1.0 || yFarki > 1.0) {
                 console.log("[AutoCenter] Pencere hareket etti veya boyutu değişti! Merkez konumuna geri kilitleniyor...");
                 pencere.frameGeometry = {
                     x: hedefX,
                     y: hedefY,
-                    width: ilkWidth,
-                    height: ilkHeight
+                    width: geo.width,
+                    height: geo.height
                 };
             }
         };
